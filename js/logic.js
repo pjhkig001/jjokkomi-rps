@@ -224,11 +224,37 @@
     function readyUnitCount(state) { return state.units.filter((u) => u.durability > 0).length; }
 
     // ------------------------------------------------------------ 전투
-    function makeEnemyLineup(stage, rng) {
+    // 상성 X를 이기는 상성
+    const COUNTER_OF = { scissors: 'rock', rock: 'paper', paper: 'scissors' };
+    function pickWeighted(weights, rng) {
+      const keys = ENGINE.AFFINITIES;
+      const total = keys.reduce((t, k) => t + (weights[k] || 0), 0);
+      if (total <= 0) return ENGINE.randomAffinity(rng);
+      let x = rng() * total;
+      for (const k of keys) { if ((x -= weights[k] || 0) < 0) return k; }
+      return keys[keys.length - 1];
+    }
+    /**
+     * 적 편성 생성. 외형은 스테이지에 고정, 상성은 칸마다 독립 추첨:
+     *  - ai.counter 확률로 내 팀에서 무작위로 고른 1마리를 이기는 상성
+     *  - 아니면 ai.weights 성향대로 (없으면 균등)
+     */
+    function makeEnemyLineup(stage, rng, allyAffs) {
       const ids = stage.enemies.slice(0, CONFIG.teamSize);
       while (ids.length < CONFIG.teamSize) ids.push(ids[ids.length - 1]);
-      return ids.map((appearanceId) => ({ appearanceId, affinity: ENGINE.randomAffinity(rng) }));
+      const ai = stage.ai || {};
+      const weights = ai.weights || { scissors: 1, rock: 1, paper: 1 };
+      return ids.map((appearanceId) => {
+        let affinity;
+        if (ai.counter && allyAffs && allyAffs.length && rng() < ai.counter) {
+          affinity = COUNTER_OF[allyAffs[Math.floor(rng() * allyAffs.length)]];
+        } else {
+          affinity = pickWeighted(weights, rng);
+        }
+        return { appearanceId, affinity };
+      });
     }
+    function stageRewardMul(stage) { return stage.rewardMul || 1; }
 
     /**
      * 전투 시작: 판정 → 보상/내구도/해금을 한 번에 반영 → lastBattle에 기록.
@@ -246,7 +272,7 @@
         const u = getUnit(state, id);
         return { unitId: u.id, appearanceId: u.appearanceId, rarity: u.rarity, affinity: u.affinity };
       });
-      const enemies = makeEnemyLineup(stage, rng);
+      const enemies = makeEnemyLineup(stage, rng, allies.map((a) => a.affinity));
       const sim = ENGINE.simulate(allies.map((a) => a.affinity), enemies.map((e) => e.affinity));
 
       // 내구도: 탈락한 아군만 감소 (동일 상성 동시 탈락 포함)
@@ -261,6 +287,7 @@
       let reward;
       if (sim.outcome === 'win') reward = CONFIG.reward.winBase + sim.allySurvivors * CONFIG.reward.perSurvivor;
       else reward = sim.enemyEliminated * CONFIG.reward.perEnemyKOOnLoss;
+      reward = Math.round(reward * stageRewardMul(stage));
       state.currency += reward;
 
       // 해금
@@ -309,7 +336,7 @@
       healFree, healPaid, healCostToFull, changeAffinity,
       addToTeam, removeFromTeam, moveTeamSlot, swapTeamSlots, shuffleTeam, autoFillTeam, clearTeam,
       teamProblems, readyUnitCount,
-      makeEnemyLineup, startBattle, markBattleViewed,
+      makeEnemyLineup, pickWeighted, stageRewardMul, startBattle, markBattleViewed,
     };
   }
 

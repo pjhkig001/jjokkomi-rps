@@ -384,11 +384,12 @@
             if (g) g.n++; else groups.push({ id, n: 1 });
           });
           const bg = ART.bgUrl(s.bg);
-          return `<div class="card stage-card ${unlocked ? '' : 'locked'} ${bg ? 'has-bg' : ''}" ${bg ? `style="--stage-bg:url('${bg}')"` : ''}>
+          return `<div class="card stage-card ${unlocked ? '' : 'locked'} ${bg ? 'has-bg' : ''}" ${bg ? `style="--stage-bg:url('${new URL(bg, document.baseURI).href}')"` : ''}>
             <div class="stage-no">${unlocked ? s.id : '🔒'}</div>
             <div style="flex:1;min-width:0">
               <h3>${s.name} ${cleared ? '<span style="font-size:15px">✅</span>' : ''}</h3>
-              <div class="muted" style="font-size:13px">요구 생존 ${s.requiredSurvivors}마리 이상 승리 시 다음 스테이지 해금 · 상성은 전투 시작 후 공개</div>
+              ${s.hint ? `<div class="stage-hint">💬 ${s.hint}</div>` : ""}
+              <div class="muted" style="font-size:13px">요구 생존 ${s.requiredSurvivors}마리 이상 승리 시 다음 스테이지 해금 · 상성은 전투 시작 후 공개${(s.rewardMul || 1) !== 1 ? ` · <b class="mul-chip">보상 ×${s.rewardMul}</b>` : ""}</div>
               <div class="stage-enemies">${groups.map((g) => `${art(g.id)}<span class="cnt">×${g.n}</span>`).join('')}</div>
             </div>
             <button class="btn ${unlocked ? 'pink' : ''}" data-act="toStage" data-arg="${s.id}" ${unlocked ? '' : 'disabled'}>${cleared ? '재도전' : '도전'}</button>
@@ -639,6 +640,8 @@
     const formula = b.outcome === 'win'
       ? `기본 ${CONFIG.reward.winBase} + 생존 ${b.allySurvivors} × ${CONFIG.reward.perSurvivor}`
       : `탈락시킨 적 ${b.enemyEliminated} × ${CONFIG.reward.perEnemyKOOnLoss}`;
+    const mul = (stage && stage.rewardMul) || 1;
+    const formulaFull = mul !== 1 ? `(${formula}) × 스테이지 보상 ${mul}` : formula;
     let unlock = '';
     if (b.newlyUnlocked) unlock = `<div class="unlock-line new">🎉 ${LOGIC.getStage(b.newlyUnlocked).name} 해금!</div>`;
     else if (b.conditionMet) unlock = `<div class="unlock-line">✅ 해금 조건 달성 (생존 ${b.allySurvivors} ≥ ${b.requiredSurvivors})</div>`;
@@ -652,7 +655,7 @@
         <div class="card"><div class="num">${b.enemyEliminated}/${b.enemies.length}</div><div class="lbl">적 탈락 (동시 탈락 포함)</div></div>
         <div class="card"><div class="num">${b.events.length}</div><div class="lbl">충돌 횟수</div></div>
       </div>
-      <div class="reward-line">+${b.reward} 🪙<small>${formula}</small></div>
+      <div class="reward-line">+${b.reward} 🪙<small>${formulaFull}</small></div>
       ${unlock}
       <div style="margin-top:10px;font-family:var(--round)">내구도 감소 ${b.durabilityChanges.length ? `(${b.durabilityChanges.length}마리, -${CONFIG.durabilityLossOnKO})` : '없음'}</div>
       <div class="dur-list">${b.durabilityChanges.map((d) => `<span class="dur-item ${d.after <= 0 ? 'zero' : ''}">${art(d.appearanceId)}${nameOf(d.appearanceId)} ${d.before}→${d.after}</span>`).join('')}</div>

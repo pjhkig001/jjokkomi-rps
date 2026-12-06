@@ -465,3 +465,7 @@ h1, h2, h3, .round { font-family: var(--round); font-weight: 400; margin: 0; }
   .fx-pop { font-size: 18px; -webkit-text-stroke-width: 3px; }
   .fx-pop.big, .fx-pop.crit { font-size: 22px; }
 }
+
+/* ===== v0.4 난이도: 스테이지 힌트 / 보상 배율 ===== */
+.stage-hint { font-size: 13px; margin: 2px 0 3px; padding: 3px 9px; background: rgba(255,255,255,.85); border: 2px solid var(--line); border-radius: 10px; display: inline-block; max-width: 100%; }
+.mul-chip { color: #b4580f; }
