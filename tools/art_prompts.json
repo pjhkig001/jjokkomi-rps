@@ -1,0 +1,50 @@
+{
+  "styles": {
+    "char": "Single original chibi character sticker for a cute mobile game. Art style: Japanese 'tiny and cute' mochi sticker style - round soft mochi-shaped body, thin dark-brown hand-drawn outline of uniform weight, two tiny black dot eyes with a small white highlight, pink blush ovals with short diagonal hatch lines, tiny mouth, stubby nub arms and small feet, flat pastel colors, no gradients. Full body, front view, centered with generous margin, plain pure white background (#FFFFFF), no ground shadow, no text, no border. It must be an original character that does not resemble any existing franchise character. Character: ",
+    "enemy": "Single original chibi enemy monster sticker for a cute mobile game. Art style: Japanese 'tiny and cute' mochi sticker style - round soft body, thin dark-brown hand-drawn outline of uniform weight, small dot eyes with grumpy little eyebrows, pink blush ovals with short diagonal hatch lines, stubby nub arms, flat pastel colors, no gradients. Cute but grumpy. Full body, front view, centered with generous margin, plain pure white background (#FFFFFF), no ground shadow, no text, no border. Original design, not resembling any existing franchise character. Monster: ",
+    "bg": "2D cartoon game battle background, landscape 3:2 (1536x1024). Hand-drawn style with thick dark outlines, flat vibrant colors with simple cel shading, layered depth: darker foreground bushes and leaves framing the left, right and bottom edges, a midground, and a background. A wide, flat, open ground strip runs horizontally across the image between 55% and 85% of the height, clear and empty, where a long line of small characters will stand. No characters, no animals, no creatures, no text, no UI. Scene: ",
+    "icon": "Single game UI icon, chunky 2D cartoon style, thick dark-brown outline, flat bright colors with one small highlight, simple and readable at small size, centered with margin, plain pure white background (#FFFFFF), no text. Icon: "
+  },
+  "items": [
+    { "id": "gyultteok", "style": "char", "prompt": "a white mochi creature wearing a round mandarin-orange hat with peel texture dots and a small green leaf on top, small w-shaped mouth" },
+    { "id": "jjokogom", "style": "char", "prompt": "a small chocolate-brown bear cub, round ears with lighter inner ears, light tan muzzle, small w-shaped mouth" },
+    { "id": "gaeguri", "style": "char", "prompt": "a white mochi creature wearing a light green frog hood with two big round frog eyes on top of the hood, happy small smile" },
+    { "id": "ppojjakpeng", "style": "char", "prompt": "a white mochi creature wearing a navy-blue penguin hood, a small orange beak as its mouth" },
+    { "id": "somyang", "style": "char", "prompt": "a fluffy cream lamb whose head is surrounded by big puffy cloud-like wool, small brown floppy ears, closed happy eyes shaped like upside-down U" },
+    { "id": "kkulbeol", "style": "char", "prompt": "a white mochi creature wearing a yellow-and-black striped bee hood with two antennae with round tips, tiny translucent wings on its back" },
+    { "id": "oridungjeol", "style": "char", "prompt": "a pale yellow round duckling with a small orange beak, a curly tuft of feathers on the head, a puzzled look, and a small orange question-mark symbol floating above its head" },
+    { "id": "yeoubi", "style": "char", "prompt": "an orange fox cub with big pointed ears with white inner ears, a white muzzle, a fluffy tail with a white tip, closed happy eyes" },
+    { "id": "kulkulpanda", "style": "char", "prompt": "a round panda cub, white body, black round ears and black eye patches, sleepy closed eyes, a small blue 'z z' sleep bubble near the head" },
+    { "id": "dotoridaram", "style": "char", "prompt": "a light brown squirrel with a big curled bushy tail behind it, cream belly, holding a small acorn with both hands" },
+    { "id": "sangeo", "style": "char", "prompt": "a white mochi creature wearing a blue-grey shark hood with a dorsal fin on top and a row of small white teeth along the hood's front edge, sparkling eyes, brave little smile" },
+    { "id": "kkotsasum", "style": "char", "prompt": "a light caramel fawn with small antlers decorated with tiny pink flowers, small white spots on its body, sparkly eyes" },
+    { "id": "gureumuni", "style": "char", "prompt": "a white unicorn mochi with a golden spiral horn, a pastel rainbow curly mane, tiny sparkles around it and a soft golden glow, legendary rarity feel" },
+    { "id": "kkomayong", "style": "char", "prompt": "a mint-green baby dragon with small cream horns, tiny wings, cream belly, a little gold crown, tiny sparkles around it, legendary rarity feel" },
+
+    { "id": "e_slime", "style": "enemy", "prompt": "a green translucent jelly slime blob with a shiny highlight, angry little eyebrows, no arms" },
+    { "id": "e_slime_king", "style": "enemy", "prompt": "a bigger darker green jelly slime with a small gold crown, angry eyebrows, a tiny fang, no arms" },
+    { "id": "e_bunny", "style": "enemy", "prompt": "a lavender-grey grumpy bunny with long upright ears with pink inner ears, frowning" },
+    { "id": "e_bunny_boss", "style": "enemy", "prompt": "a darker purple-grey bunny boss with long ears, a bandage plaster on its cheek, a small crown between the ears, scowling" },
+    { "id": "e_skull", "style": "enemy", "prompt": "a cute round skull creature, bone-white, big dark eye sockets with small red glowing pupils, stitched teeth grin, tiny bone arms" },
+    { "id": "e_skull_king", "style": "enemy", "prompt": "a cute round skull creature king, bone-white, big dark eye sockets with small red glowing pupils, a gold crown and a small purple cape" },
+    { "id": "e_shroom", "style": "enemy", "prompt": "a grumpy mushroom creature with a big purple cap with white spots and a cream stubby body" },
+    { "id": "e_ghost", "style": "enemy", "prompt": "a pale lavender-white floating ghost with a wavy bottom edge, a round open o-shaped mouth, light blue blush" },
+    { "id": "e_goblin", "style": "enemy", "prompt": "a little red Korean dokkaebi goblin with a single yellow horn, a messy dark hair tuft, a tiny fang, holding a small wooden club with studs" },
+    { "id": "e_goblin_boss", "style": "enemy", "prompt": "a bigger crimson Korean dokkaebi goblin boss with a larger yellow horn, a bandage on its forehead, a tiger-stripe loincloth, holding a big studded wooden club" },
+
+    { "id": "bg_forest", "style": "bg", "prompt": "a sunny forest clearing with big round trees, warm sunbeams through the canopy, small ferns, mossy grass ground" },
+    { "id": "bg_meadow", "style": "bg", "prompt": "a bright flower meadow on rolling green hills with a small carrot patch, blue sky with puffy clouds, grassy ground" },
+    { "id": "bg_ruins", "style": "bg", "prompt": "ancient stone ruins at dusk in a dark forest, purple-orange sky, broken pillars, a few small tombstones, flat stone-tile ground" },
+    { "id": "bg_mushroom", "style": "bg", "prompt": "a magical mushroom forest with giant colorful mushrooms and softly glowing spores, teal and purple palette, mossy ground" },
+    { "id": "bg_graveyard", "style": "bg", "prompt": "a moonlit night graveyard with crooked trees, blue fog, a few glowing lanterns, dirt-path ground" },
+    { "id": "bg_mountain", "style": "bg", "prompt": "a Korean mountain valley at sunset with pine trees, rocky cliffs and a small traditional wooden gate in the distance, packed-earth ground" },
+    { "id": "bg_lobby", "style": "bg", "prompt": "a cozy tiny village plaza in a forest with mushroom-shaped houses, bunting flags, warm afternoon light, cobblestone ground" },
+
+    { "id": "icon_scissors", "style": "icon", "prompt": "a cute cartoon hand making the scissors V sign, cream skin, on a round pink badge" },
+    { "id": "icon_rock", "style": "icon", "prompt": "a cute cartoon closed fist (rock gesture), cream skin, on a round tan badge" },
+    { "id": "icon_paper", "style": "icon", "prompt": "a cute cartoon open palm (paper gesture), cream skin, on a round light-blue badge" },
+    { "id": "icon_coin", "style": "icon", "prompt": "a shiny gold coin with a small four-leaf clover emblem" },
+    { "id": "icon_heal", "style": "icon", "prompt": "a cute pink adhesive bandage plaster with a small heart in the middle" },
+    { "id": "icon_gacha", "style": "icon", "prompt": "a round gacha capsule toy, top half pink and bottom half white, with small sparkles" }
+  ]
+}

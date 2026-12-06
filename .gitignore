@@ -1,0 +1,4 @@
+assets/raw/
+__pycache__/
+*.pyc
+.claude/

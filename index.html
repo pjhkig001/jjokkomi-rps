@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>쪼꼬미 가위바위보</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="logo" data-act="nav" data-arg="home" id="logoBtn">
+        <span class="logo-mark">✌️</span><span class="logo-text">쪼꼬미 가위바위보</span>
+      </button>
+      <div class="top-stats">
+        <span class="pill coin" title="보유 재화"><span class="pill-ico" id="coinIco">🪙</span><b id="coin">0</b></span>
+        <span class="pill heal" title="오늘 남은 무료 회복"><span class="pill-ico" id="healIco">💊</span><b id="freeHeals">0/0</b></span>
+        <button class="icon-btn" data-act="toggleMute" id="muteBtn" title="음소거">🔊</button>
+      </div>
+    </header>
+    <main id="screen"></main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast"></div>
+
+  <!-- 순서 중요: 설정 → 데이터 → 그림/소리 → 엔진 → 로직 → 저장 → UI -->
+  <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/asset-manifest.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
